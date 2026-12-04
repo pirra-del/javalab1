@@ -1,28 +1,19 @@
 package org.example;
 
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class Task1_1 {
+    public boolean isValid(String str) {
+        Deque<Character> stack = new ArrayDeque<>();
 
-    public boolean isValid(String s) {
-        Stack<Character> stack = new Stack<>();
-
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-
-
-            if (c == '(' || c == '{' || c == '[') {
-                stack.push(c);
-            } else {
-
-                if (stack.isEmpty()) {
-                    return false;
-                }
-                char top = stack.pop();
-                if ((c == ')' && top != '(') ||
-                        (c == '}' && top != '{') ||
-                        (c == ']' && top != '[')) {
-                    return false;
+        for (var c : str.toCharArray() ) {
+            switch (c) {
+                case '(' -> stack.push(')');
+                case '[' -> stack.push(']');
+                case '{' -> stack.push('}');
+                default -> {
+                    if (stack.isEmpty() || stack.pop() != c) return false;
                 }
             }
         }
